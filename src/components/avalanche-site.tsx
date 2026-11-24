@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUp, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import avalancheLogo from "@/assets/avalanche-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
@@ -101,26 +101,41 @@ function SiteFooter() {
       <div className="av-wrap av-footer-main">
         <div className="av-footer-brand">
           <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-            <img src={avalancheLogo.url} alt="Avalanche Revamp" />
+            <img src={avalancheLogo.url} alt="" />
+            <span className="av-footer-wordmark">Avalanche Revamp</span>
           </Link>
           <p>We scale your reach, a click at a time.</p>
+          <Button asChild className="av-button av-button-contact av-footer-cta">
+            <Link to="/contact">Contact us</Link>
+          </Button>
         </div>
-        <nav className="av-footer-nav" aria-label="Footer navigation">
-          {navigation.map((item) => (
-            <Link key={item.path} to={item.path}>
-              {item.label}
-            </Link>
-          ))}
-          <Link to="/contact">Contact</Link>
+        <nav className="av-footer-nav" aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><Link to="/services">Graphic design</Link></li>
+            <li><Link to="/services">UI/UX design</Link></li>
+            <li><Link to="/services">Web development</Link></li>
+            <li><Link to="/services">SEO</Link></li>
+          </ul>
         </nav>
-        <a className="av-back-top" href="#top">
-          <ArrowUp aria-hidden="true" /> Back to top
-        </a>
+        <nav className="av-footer-nav" aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><Link to="/about">About</Link></li>
+            <li><Link to="/portfolio">Our work</Link></li>
+            <li><Link to="/blog">Blog</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+          </ul>
+        </nav>
+        <div className="av-footer-contact">
+          <h2>Get in touch</h2>
+          <a href="mailto:braxtonmandara254@gmail.com">braxtonmandara254@gmail.com</a>
+        </div>
       </div>
       <div className="av-footer-bottom">
         <div className="av-wrap">
-          <span>© 2026 Avalanche Revamp</span>
-          <a href="mailto:braxtonmandara254@gmail.com">braxtonmandara254@gmail.com</a>
+          <span>© 2026 Avalanche Revamp. All rights reserved.</span>
+          <a href="https://avalancherevamp.com/privacy-policy/">Privacy policy</a>
         </div>
       </div>
     </footer>
