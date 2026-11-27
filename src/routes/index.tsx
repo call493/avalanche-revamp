@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { ContactCta, PageHero, pageHead, ProcessSteps, TextLink } from "@/components/avalanche-site";
+import DotField from "@/components/dot-field";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -18,6 +19,7 @@ function HomePage() {
     <main id="main-content">
       <PageHero
         home
+        background={<DotField />}
         title={
           <>
             <span className="av-title-line">We scale your reach,</span>

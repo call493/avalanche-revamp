@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 
 - Use one TanStack file route per public page and keep shared branding in a reusable site frame so navigation and page metadata stay consistent.
+- Keep interactive canvas effects in isolated browser-safe components and honor reduced-motion preferences, so visual effects remain reusable and accessible.

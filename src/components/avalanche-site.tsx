@@ -15,6 +15,41 @@ const navigation = [
 
 type SitePath = (typeof navigation)[number]["path"] | "/contact";
 
+const footerColumns = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Homepage", path: "/" },
+      { label: "Services", path: "/services" },
+      { label: "Our work", path: "/portfolio" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { label: "Graphic design", path: "/services" },
+      { label: "UI/UX design", path: "/services" },
+      { label: "Web development", path: "/services" },
+      { label: "Web analytics", path: "/services" },
+    ],
+  },
+  {
+    title: "Insights",
+    links: [
+      { label: "Blog", path: "/blog" },
+      { label: "Website growth", path: "/website-growth" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", path: "/about" },
+      { label: "Portfolio", path: "/portfolio" },
+      { label: "Contact", path: "/contact" },
+    ],
+  },
+] as const;
+
 export function pageHead(
   path: string,
   title: string,
@@ -98,42 +133,41 @@ function SiteHeader() {
 function SiteFooter() {
   return (
     <footer className="av-footer">
-      <div className="av-wrap av-footer-main">
-        <div className="av-footer-brand">
-          <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-            <img src={avalancheLogo.url} alt="" />
-            <span className="av-footer-wordmark">Avalanche Revamp</span>
-          </Link>
-          <p>We scale your reach, a click at a time.</p>
-          <Button asChild className="av-button av-button-contact av-footer-cta">
-            <Link to="/contact">Contact us</Link>
-          </Button>
+      <div className="av-wrap av-footer-shell">
+        <div className="av-footer-panel">
+          <div className="av-footer-main">
+            <div className="av-footer-brand">
+              <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
+                <img src={avalancheLogo.url} alt="" />
+                <span className="av-footer-wordmark">Avalanche Revamp</span>
+              </Link>
+              <p>We scale your reach, a click at a time.</p>
+              <a className="av-footer-email" href="mailto:braxtonmandara254@gmail.com">
+                braxtonmandara254@gmail.com
+              </a>
+              <Button asChild className="av-button av-button-contact av-footer-cta">
+                <Link to="/contact">Contact us</Link>
+              </Button>
+            </div>
+            {footerColumns.map((column) => (
+              <nav className="av-footer-nav" aria-label={column.title} key={column.title}>
+                <h2>{column.title}</h2>
+                <ul>
+                  {column.links.map((link) => (
+                    <li key={`${column.title}-${link.label}`}>
+                      <Link to={link.path}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+          <div className="av-footer-giant" aria-hidden="true">
+            <span>AVALANCHE</span>
+            <span className="av-footer-giant-accent">REVAMP</span>
+          </div>
         </div>
-        <nav className="av-footer-nav" aria-label="Services">
-          <h2>Services</h2>
-          <ul>
-            <li><Link to="/services">Graphic design</Link></li>
-            <li><Link to="/services">UI/UX design</Link></li>
-            <li><Link to="/services">Web development</Link></li>
-            <li><Link to="/services">SEO</Link></li>
-          </ul>
-        </nav>
-        <nav className="av-footer-nav" aria-label="Company">
-          <h2>Company</h2>
-          <ul>
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/portfolio">Our work</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-          </ul>
-        </nav>
-        <div className="av-footer-contact">
-          <h2>Get in touch</h2>
-          <a href="mailto:braxtonmandara254@gmail.com">braxtonmandara254@gmail.com</a>
-        </div>
-      </div>
-      <div className="av-footer-bottom">
-        <div className="av-wrap">
+        <div className="av-footer-bottom">
           <span>© 2026 Avalanche Revamp. All rights reserved.</span>
           <a href="https://avalancherevamp.com/privacy-policy/">Privacy policy</a>
         </div>
@@ -159,15 +193,18 @@ export function PageHero({
   title,
   description,
   home = false,
+  background,
   children,
 }: {
   title: ReactNode;
   description: string;
   home?: boolean;
+  background?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <section className={`av-hero${home ? " av-hero-home" : " av-hero-inner"}`}>
+      {background}
       <div className="av-wrap">
         <h1>{title}</h1>
         <p className="av-lead">{description}</p>
