@@ -4,15 +4,17 @@ import { Button } from "@/components/ui/button";
 import { AvalancheHero } from "@/components/avalanche-hero";
 import { ContactCta, pageHead, ProcessSteps } from "@/components/avalanche-site";
 import { WhatWeDo } from "@/components/what-we-do";
+import { braxtonMandaraCaseStudy } from "@/content/case-studies";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
   head: () =>
-    pageHead(
-      "/",
-      "Avalanche Revamp | We scale your reach, a click at a time",
-      "Design, web development, and analytics for brands ready to reach more people.",
-    ),
+    pageHead({
+      path: "/",
+      title: "Avalanche Revamp | We scale your reach, a click at a time",
+      description:
+        "Design, web development and analytics for brands ready to reach more people, built and measured by one team.",
+    }),
 });
 
 function HomePage() {
@@ -70,22 +72,23 @@ function HomePage() {
         <div className="av-wrap">
           <p className="av-featured-kicker">Featured work</p>
           <h2>
-            <Link to="/portfolio">Braxton Mandara: Developer portfolio site</Link>
+            <Link to="/portfolio/$slug" params={{ slug: braxtonMandaraCaseStudy.slug }}>
+              {braxtonMandaraCaseStudy.title}
+            </Link>
           </h2>
           <div className="av-case-columns">
             <div>
               <h3>The challenge</h3>
-              <p>Slow website with longer page loads</p>
+              <p>{braxtonMandaraCaseStudy.problem.join(" ")}</p>
             </div>
             <div>
               <h3>What we did</h3>
-              <p>
-                Rebuilt site on a scalable setup, using Webp image formats achieving faster page
-                loads.
-              </p>
+              <p>{braxtonMandaraCaseStudy.approach.join(" ")}</p>
               <div className="av-case-action">
                 <Button asChild className="av-button av-button-primary">
-                  <Link to="/portfolio">Read more case studies</Link>
+                  <Link to="/portfolio/$slug" params={{ slug: braxtonMandaraCaseStudy.slug }}>
+                    Read the case study
+                  </Link>
                 </Button>
               </div>
             </div>

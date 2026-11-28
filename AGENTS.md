@@ -33,3 +33,5 @@ use the editor.
 
 - Use one TanStack file route per public page and keep shared branding in a reusable site frame so navigation and page metadata stay consistent.
 - Keep interactive canvas effects in isolated browser-safe components and honor reduced-motion preferences, so visual effects remain reusable and accessible.
+- Public page metadata goes through `pageHead()`; services, articles, and case studies live in `src/content/`. The sitemap is generated from `src/content/routes.ts`. See `docs/SEO.md` before changing URLs, canonicals, or structured data.
+- Keep the remote Google Fonts stylesheet non-blocking and use `display=optional` so late font loads do not create layout shift.

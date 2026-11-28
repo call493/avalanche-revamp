@@ -13,6 +13,17 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFrame } from "@/components/avalanche-site";
+import {
+  SITE_NAME,
+  SITE_OG_ALT,
+  SITE_OG_HEIGHT,
+  SITE_OG_PATH,
+  SITE_OG_WIDTH,
+  imageUrl,
+  organizationSchema,
+} from "@/content/site";
+
+const GTM_CONTAINER_ID = "GTM-TQX6MG74";
 
 function NotFoundComponent() {
   return (
@@ -79,22 +90,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Avalanche Revamp — Design, web development, and analytics" },
+      { title: `${SITE_NAME} | Design, web development and analytics` },
       {
         name: "description",
-        content: "Avalanche Revamp brings brand design, web development, and analytics together.",
+        content:
+          "Avalanche Revamp brings brand design, web development and analytics together for brands ready to grow.",
       },
-      { name: "author", content: "Avalanche Revamp" },
-      {
-        property: "og:title",
-        content: "Avalanche Revamp — Design, web development, and analytics",
-      },
+      { name: "author", content: SITE_NAME },
+      // Public pages opt into indexing through pageHead; 404s keep the default.
+      { name: "robots", content: "noindex, follow" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:title", content: `${SITE_NAME} | Design, web development and analytics` },
       {
         property: "og:description",
-        content: "Avalanche Revamp brings brand design, web development, and analytics together.",
+        content:
+          "Avalanche Revamp brings brand design, web development and analytics together for brands ready to grow.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: imageUrl(SITE_OG_PATH) },
+      { property: "og:image:width", content: String(SITE_OG_WIDTH) },
+      { property: "og:image:height", content: String(SITE_OG_HEIGHT) },
+      { property: "og:image:alt", content: SITE_OG_ALT },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: `${SITE_NAME} | Design, web development and analytics` },
+      {
+        name: "twitter:description",
+        content:
+          "Avalanche Revamp brings brand design, web development and analytics together for brands ready to grow.",
+      },
+      { "script:ld+json": organizationSchema() },
     ],
     links: [
       {
@@ -103,11 +127,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Instrument+Sans:wght@400..700&display=swap",
-      },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    scripts: [
+      {
+        async: true,
+        src: `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`,
+      },
+      {
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+      },
+      {
+        children: `(()=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Instrument+Sans:wght@400..700&display=optional";document.head.appendChild(l);})();`,
+      },
     ],
   }),
   shellComponent: RootShell,

@@ -5,11 +5,16 @@ import { ContactCta, PageHero, pageHead } from "@/components/avalanche-site";
 export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () =>
-    pageHead(
-      "/about",
-      "About | Avalanche Revamp",
-      "Meet the small team bringing brand design, web engineering, and analytics together.",
-    ),
+    pageHead({
+      path: "/about",
+      title: "About Avalanche Revamp | Design, Code and Measurement",
+      description:
+        "Meet the small team bringing brand design, web engineering and analytics together for growing businesses.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ],
+    }),
 });
 
 function AboutPage() {
@@ -18,6 +23,10 @@ function AboutPage() {
       <PageHero
         title="A small team that cares how it looks and how it runs."
         description="Avalanche Revamp brings design and engineering together, so the brands we create and the sites we build are made for each other."
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
       />
       <section className="av-section">
         <div className="av-wrap av-split">

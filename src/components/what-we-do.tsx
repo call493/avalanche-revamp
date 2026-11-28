@@ -1,38 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-const services = [
-  {
-    title: "Graphic design",
-    hash: "graphic-design",
-    description:
-      "Brand identity, marketing material and interfaces that make you memorable and drive leads.",
-    items: [
-      "Brand identity and logo design",
-      "Marketing and print material",
-      "Interface and UX design",
-    ],
-  },
-  {
-    title: "Web development",
-    hash: "web-development",
-    description:
-      "Websites and web applications built on scalable architectures, tested for speed and security, and ready for ten times today's traffic.",
-    items: [
-      "Custom sites and web apps",
-      "Joomla and WordPress builds",
-      "E-commerce and integrations",
-      "Performance and security",
-      "Ongoing maintenance",
-    ],
-  },
-  {
-    title: "Web analytics",
-    hash: "web-analytics",
-    description:
-      "Tracking and reporting that show which pages, campaigns and designs earn their keep, explained in plain language.",
-    items: ["Google Analytics", "Google Search Console", "Monthly reports"],
-  },
-] as const;
+import { services } from "@/content/services";
 
 export function WhatWeDo() {
   return (
@@ -57,8 +25,8 @@ export function WhatWeDo() {
             <Link
               key={service.title}
               className="av-service-card"
-              to="/services"
-              hash={service.hash}
+              to="/services/$slug"
+              params={{ slug: service.slug }}
               aria-label={`${service.title} services`}
             >
               <div className="av-service-card-meta">
@@ -68,9 +36,9 @@ export function WhatWeDo() {
                 </span>
               </div>
               <h3>{service.title}</h3>
-              <p className="av-service-card-copy">{service.description}</p>
+              <p className="av-service-card-copy">{service.homeDescription}</p>
               <ul className="av-service-card-tags">
-                {service.items.map((item) => (
+                {service.includes.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
