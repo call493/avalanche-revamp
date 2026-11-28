@@ -26,7 +26,8 @@ export default function DotField() {
     const context = canvas?.getContext("2d");
     if (!root || !canvas || !context) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionQuery.matches;
     let width = 0;
     let height = 0;
     let color = "";
@@ -145,6 +146,28 @@ export default function DotField() {
       start();
     };
 
+    const handleMotionChange = () => {
+      reduceMotion = motionQuery.matches;
+      if (animationFrame) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      }
+      if (!reduceMotion) {
+        start();
+        return;
+      }
+
+      lastPointer = null;
+      shocks = [];
+      for (const dot of dots) {
+        dot.offsetX = 0;
+        dot.offsetY = 0;
+        dot.velocityX = 0;
+        dot.velocityY = 0;
+      }
+      draw();
+    };
+
     const handlePointerMove = (event: PointerEvent) => {
       if (reduceMotion) return;
       const bounds = root.getBoundingClientRect();
@@ -208,6 +231,7 @@ export default function DotField() {
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("visibilitychange", handleVisibility);
+    motionQuery.addEventListener("change", handleMotionChange);
     start();
 
     return () => {
@@ -218,6 +242,7 @@ export default function DotField() {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("visibilitychange", handleVisibility);
+      motionQuery.removeEventListener("change", handleMotionChange);
     };
   }, []);
 

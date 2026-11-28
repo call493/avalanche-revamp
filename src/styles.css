@@ -93,6 +93,15 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --tracking-display: -0.038em;
+  --tracking-h1: -0.032em;
+  --tracking-h2: -0.024em;
+  --tracking-h3: -0.014em;
+  --tracking-small: 0.006em;
+  --leading-display: 0.98;
+  --leading-h1: 1.02;
+  --leading-h2: 1.1;
+  --leading-h3: 1.18;
   --site-ink: oklch(0.268 0.036 204.1);
   --site-ink-soft: oklch(0.36 0.044 204.3);
   --site-paper: oklch(0.971 0.005 117.9);
@@ -205,6 +214,7 @@ body {
   color: var(--site-ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
+  font-optical-sizing: auto;
   line-height: 1.65;
   overflow-x: clip;
 }
@@ -216,8 +226,8 @@ h4 {
   color: var(--site-ink);
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  letter-spacing: var(--tracking-h3);
+  line-height: var(--leading-h3);
   text-wrap: balance;
 }
 
@@ -272,9 +282,20 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--site-nav);
+  background: color-mix(in oklab, var(--site-nav) 94%, transparent);
   color: var(--site-nav-text);
   border-bottom: 1px solid color-mix(in oklab, var(--site-nav-text) 12%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--site-nav-text) 8%, transparent),
+    0 18px 36px -34px color-mix(in oklab, var(--site-nav) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .av-header {
+    background: var(--site-nav);
+  }
 }
 
 .av-header-inner {
@@ -445,7 +466,8 @@ a {
   }
 }
 
-.av-mobile-nav {
+.av-mobile-nav,
+.av-nav-scrim {
   display: none;
 }
 
@@ -605,13 +627,15 @@ a {
   margin: 0;
   font-size: var(--text-h1);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  letter-spacing: var(--tracking-h1);
+  line-height: var(--leading-h1);
 }
 
 .av-hero-home h1 {
   max-width: 24ch;
   font-size: var(--text-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
 }
 
 .av-title-line {
@@ -648,8 +672,8 @@ a {
 .av-cta-band h2 {
   margin: 0 0 0.75rem;
   font-size: var(--text-h2);
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  letter-spacing: var(--tracking-h2);
+  line-height: var(--leading-h2);
 }
 
 .av-section-heading p,
@@ -695,7 +719,7 @@ a {
   gap: 0.65rem;
   margin: 0;
   font-size: var(--text-h3);
-  line-height: 1.15;
+  line-height: var(--leading-h3);
 }
 
 .av-service-arrow {
@@ -1048,6 +1072,7 @@ a {
   margin: 0 0 0.35rem;
   color: var(--site-muted);
   font-size: 0.9rem;
+  letter-spacing: var(--tracking-small);
 }
 
 .av-post-copy h2 {
@@ -1180,6 +1205,10 @@ a {
   color: var(--destructive);
   font-size: 0.9rem;
   font-weight: 600;
+  letter-spacing: var(--tracking-small);
+  transition:
+    opacity 120ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .av-form-error {
@@ -1195,6 +1224,7 @@ a {
   margin: 0;
   color: var(--site-muted);
   font-size: 0.92rem;
+  letter-spacing: var(--tracking-small);
 }
 
 .av-form-success {
@@ -1217,6 +1247,11 @@ a {
 }
 
 @starting-style {
+  .av-field-error {
+    opacity: 0;
+    transform: translateY(-0.15rem);
+  }
+
   .av-form-error {
     opacity: 0;
     transform: translateY(-0.25rem);
@@ -1284,6 +1319,7 @@ a {
   isolation: isolate;
   overflow: hidden;
   padding: 3.5rem 2.5rem 11rem;
+  border: 1px solid color-mix(in oklab, var(--site-ink) 7%, transparent);
   border-radius: 1rem;
   background-color: var(--site-mint);
   background-image: linear-gradient(
@@ -1291,6 +1327,9 @@ a {
     color-mix(in oklab, var(--site-mint) 78%, var(--site-paper)),
     color-mix(in oklab, var(--site-mint) 86%, var(--site-saffron) 14%)
   );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--site-paper) 48%, transparent),
+    0 24px 48px -36px color-mix(in oklab, var(--site-nav) 80%, transparent);
 }
 
 .av-footer-panel::before {
@@ -1424,6 +1463,7 @@ a {
   border-top: 1px solid var(--site-line);
   color: var(--site-muted);
   font-size: 0.9rem;
+  letter-spacing: var(--tracking-small);
 }
 
 .av-footer-bottom a {
@@ -1515,22 +1555,53 @@ a {
     border-bottom: 1px solid color-mix(in oklab, var(--site-nav-text) 12%, transparent);
     background: var(--site-nav);
     box-shadow: 0 20px 45px color-mix(in oklab, var(--site-ink) 22%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     overscroll-behavior: contain;
-    transform-origin: top center;
+    transform: translateY(-0.4rem) scale(0.99);
+    transform-origin: top right;
     transition:
       opacity 160ms var(--ease-out),
-      transform 160ms var(--ease-out);
+      transform 160ms var(--ease-out),
+      visibility 0s linear 160ms;
+  }
+
+  .av-mobile-nav[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out),
+      visibility 0s;
   }
 
   .av-nav-scrim {
-    position: fixed;
-    top: 4.25rem;
+    position: absolute;
+    top: 100%;
     right: 0;
-    bottom: 0;
     left: 0;
     z-index: 0;
+    display: block;
+    height: calc(100dvh - 4.25rem);
     background: color-mix(in oklab, var(--site-ink) 28%, transparent);
-    transition: opacity 160ms var(--ease-out);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 160ms var(--ease-out),
+      visibility 0s linear 160ms;
+  }
+
+  .av-nav-scrim[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 160ms var(--ease-out),
+      visibility 0s;
   }
 
   .av-mobile-nav .av-nav-link {
@@ -1681,14 +1752,40 @@ a {
   }
 }
 
-@starting-style {
-  .av-mobile-nav {
-    opacity: 0;
-    transform: translateY(-0.35rem);
+@media (prefers-reduced-transparency: reduce) {
+  .av-header {
+    background: var(--site-nav);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .av-nav-scrim {
-    opacity: 0;
+    background: color-mix(in oklab, var(--site-ink) 38%, transparent);
+  }
+
+  .av-footer-panel {
+    background-image: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-header {
+    background: var(--site-nav);
+    border-bottom-color: var(--site-nav-text);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .av-field input,
+  .av-field select,
+  .av-field textarea,
+  .av-form-success {
+    border-color: var(--site-ink);
+  }
+
+  .av-footer-panel {
+    border-color: var(--site-ink);
+    background-image: none;
   }
 }
 
