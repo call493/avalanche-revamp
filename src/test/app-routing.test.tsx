@@ -12,11 +12,19 @@ describe("App routing", () => {
     const paths = [
       "/",
       "/services",
+      "/services/graphic-design",
+      "/services/web-development",
+      "/services/web-analytics",
       "/blog",
+      "/blog/website-growth",
+      "/blog/brand-identity-checklist",
+      "/blog/ga4-events-service-business",
       "/about",
       "/portfolio",
+      "/portfolio/braxton-mandara",
       "/contact",
-      "/website-growth",
+      "/privacy-policy",
+      "/sitemap.xml",
     ];
 
     for (const path of paths) {

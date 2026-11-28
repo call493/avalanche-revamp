@@ -7,6 +7,62 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
+const CANONICAL_HOST = "www.avalancherevamp.com";
+const APEX_HOST = "avalancherevamp.com";
+
+function canonicalRedirect(request: Request) {
+  const url = new URL(request.url);
+  const host = url.hostname.toLowerCase();
+  const isProductionHost = host === CANONICAL_HOST || host === APEX_HOST;
+
+  let pathname = url.pathname;
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    pathname = pathname.replace(/\/+$/, "");
+  }
+  if (pathname === "/website-growth") {
+    pathname = "/blog/website-growth";
+  }
+
+  const destinationHost = host === APEX_HOST ? CANONICAL_HOST : host;
+  const needsRedirect =
+    (isProductionHost && (host !== CANONICAL_HOST || url.protocol !== "https:")) ||
+    pathname !== url.pathname ||
+    destinationHost !== host;
+
+  if (!needsRedirect) return null;
+
+  const destination = new URL(request.url);
+  destination.hostname = destinationHost;
+  destination.pathname = pathname || "/";
+  if (isProductionHost) {
+    destination.protocol = "https:";
+    destination.port = "";
+  }
+  return new Response(null, {
+    status: 301,
+    headers: { location: destination.toString() },
+  });
+}
+
+const PREVIEW_HOST_SUFFIXES = [".vercel.app", ".pages.dev", ".workers.dev"];
+
+function isPreviewHost(request: Request) {
+  const host = new URL(request.url).hostname.toLowerCase();
+  return PREVIEW_HOST_SUFFIXES.some((suffix) => host.endsWith(suffix));
+}
+
+function applyPreviewNoindex(response: Response, request: Request) {
+  if (!isPreviewHost(request)) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("x-robots-tag", "noindex, nofollow");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -49,16 +105,23 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = canonicalRedirect(request);
+    if (redirect) return redirect;
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return applyPreviewNoindex(normalized, request);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return applyPreviewNoindex(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+        request,
+      );
     }
   },
 };

@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { ContactCta, PageHero, pageHead } from "@/components/avalanche-site";
+import { trackEvent } from "@/lib/analytics";
 
 const services = [
   "Graphic design",
@@ -48,11 +49,16 @@ function isContactField(value: unknown): value is ContactField {
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () =>
-    pageHead(
-      "/contact",
-      "Contact | Avalanche Revamp",
-      "Tell Avalanche Revamp what you are building and get next steps within one business day.",
-    ),
+    pageHead({
+      path: "/contact",
+      title: "Contact Avalanche Revamp | Start a Project",
+      description:
+        "Tell Avalanche Revamp what you are building and get next steps within one business day.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+      ],
+    }),
 });
 
 function ContactPage() {
@@ -138,6 +144,11 @@ function ContactPage() {
       ].join("\n"),
     });
     setEmailDraft(`mailto:braxtonmandara254@gmail.com?${params.toString()}`);
+    trackEvent("generate_lead", {
+      lead_source: "contact_form_mailto",
+      service,
+      budget,
+    });
   }
 
   return (
@@ -145,6 +156,10 @@ function ContactPage() {
       <PageHero
         title="Tell us what you are building."
         description="Share a few details and we will reply within one business day with next steps and a rough timeline."
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
       />
       <section className="av-section">
         <div className="av-wrap av-contact-grid">

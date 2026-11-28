@@ -4,6 +4,17 @@ import { Menu, X } from "lucide-react";
 
 import { ArcBandsBackground } from "@/components/arc-bands-background";
 import { Button } from "@/components/ui/button";
+import {
+  SITE_NAME,
+  SITE_OG_ALT,
+  SITE_OG_HEIGHT,
+  SITE_OG_PATH,
+  SITE_OG_WIDTH,
+  absoluteUrl,
+  breadcrumbSchema,
+  imageUrl,
+  type BreadcrumbItem,
+} from "@/content/site";
 
 const navigation = [
   { label: "Homepage", path: "/" },
@@ -17,57 +28,110 @@ const desktopNavigation = navigation.filter((item) => item.path !== "/");
 
 type SitePath = (typeof navigation)[number]["path"] | "/contact";
 
-const footerColumns = [
+type FooterLink =
+  | { label: string; to: "/" | "/services" | "/blog" | "/about" | "/portfolio" | "/contact" }
+  | { label: string; to: "/services/$slug"; params: { slug: string } }
+  | { label: string; to: "/blog/$slug"; params: { slug: string } };
+
+const footerColumns: readonly { title: string; links: readonly FooterLink[] }[] = [
   {
     title: "Explore",
     links: [
-      { label: "Homepage", path: "/" },
-      { label: "Services", path: "/services" },
-      { label: "Our work", path: "/portfolio" },
+      { label: "Homepage", to: "/" },
+      { label: "Services", to: "/services" },
+      { label: "Our work", to: "/portfolio" },
     ],
   },
   {
     title: "Services",
     links: [
-      { label: "Graphic design", path: "/services" },
-      { label: "UI/UX design", path: "/services" },
-      { label: "Web development", path: "/services" },
-      { label: "Web analytics", path: "/services" },
+      { label: "Graphic design", to: "/services/$slug", params: { slug: "graphic-design" } },
+      { label: "UI/UX design", to: "/services/$slug", params: { slug: "graphic-design" } },
+      { label: "Web development", to: "/services/$slug", params: { slug: "web-development" } },
+      { label: "Web analytics", to: "/services/$slug", params: { slug: "web-analytics" } },
     ],
   },
   {
     title: "Insights",
     links: [
-      { label: "Blog", path: "/blog" },
-      { label: "Website growth", path: "/website-growth" },
+      { label: "Blog", to: "/blog" },
+      { label: "Website growth", to: "/blog/$slug", params: { slug: "website-growth" } },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", path: "/about" },
-      { label: "Portfolio", path: "/portfolio" },
-      { label: "Contact", path: "/contact" },
+      { label: "About", to: "/about" },
+      { label: "Portfolio", to: "/portfolio" },
+      { label: "Contact", to: "/contact" },
     ],
   },
-] as const;
+];
 
-export function pageHead(
-  path: string,
-  title: string,
-  description: string,
-  type: "website" | "article" = "website",
-) {
+interface PageHeadOptions {
+  path: string;
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+  schema?: readonly Record<string, unknown>[];
+}
+
+export function pageHead({
+  path,
+  title,
+  description,
+  type = "website",
+  image = SITE_OG_PATH,
+  imageAlt = SITE_OG_ALT,
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  breadcrumbs,
+  schema = [],
+}: PageHeadOptions) {
+  const url = absoluteUrl(path);
+  const imageUrlValue = imageUrl(image);
+  const schemas = [...(breadcrumbs ? [breadcrumbSchema(breadcrumbs)] : []), ...schema];
+  const meta: Record<string, unknown>[] = [
+    { title },
+    { name: "description", content: description },
+    { name: "robots", content: noindex ? "noindex, follow" : "index, follow" },
+    { property: "og:site_name", content: SITE_NAME },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: type },
+    { property: "og:url", content: url },
+    { property: "og:image", content: imageUrlValue },
+    { property: "og:image:width", content: String(SITE_OG_WIDTH) },
+    { property: "og:image:height", content: String(SITE_OG_HEIGHT) },
+    { property: "og:image:alt", content: imageAlt },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: imageUrlValue },
+    { name: "twitter:image:alt", content: imageAlt },
+  ];
+
+  if (publishedTime) {
+    meta.push({ property: "article:published_time", content: publishedTime });
+  }
+  if (modifiedTime) {
+    meta.push({ property: "article:modified_time", content: modifiedTime });
+  }
+
+  for (const item of schemas) {
+    meta.push({ "script:ld+json": item });
+  }
+
   return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: type },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: path }],
+    meta,
+    links: [{ rel: "canonical", href: url }],
   };
 }
 
@@ -129,7 +193,7 @@ function SiteHeader() {
     <header className="av-header" id="top">
       <div className="av-header-inner">
         <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-          <img src="/favicon.png" alt="" />
+          <img src="/favicon.png" alt="" width={60} height={36} loading="eager" decoding="async" />
           <span className="av-brand-wordmark">Avalanche</span>
         </Link>
         <nav className="av-desktop-nav" aria-label="Main navigation">
@@ -177,7 +241,14 @@ function SiteFooter() {
           <div className="av-footer-main">
             <div className="av-footer-brand">
               <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-                <img src="/favicon.png" alt="" loading="lazy" decoding="async" />
+                <img
+                  src="/favicon.png"
+                  alt=""
+                  width={60}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="av-footer-wordmark">Avalanche Revamp</span>
               </Link>
               <p>We scale your reach, a click at a time.</p>
@@ -194,7 +265,13 @@ function SiteFooter() {
                 <ul>
                   {column.links.map((link) => (
                     <li key={`${column.title}-${link.label}`}>
-                      <Link to={link.path}>{link.label}</Link>
+                      {"params" in link ? (
+                        <Link to={link.to} params={link.params}>
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <Link to={link.to}>{link.label}</Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -208,7 +285,7 @@ function SiteFooter() {
         </div>
         <div className="av-footer-bottom">
           <span>© 2026 Avalanche Revamp. All rights reserved.</span>
-          <a href="https://avalancherevamp.com/privacy-policy/">Privacy policy</a>
+          <Link to="/privacy-policy">Privacy policy</Link>
         </div>
       </div>
     </footer>
@@ -232,15 +309,32 @@ export function PageHero({
   title,
   description,
   children,
+  breadcrumbs,
 }: {
   title: ReactNode;
   description: string;
   children?: ReactNode;
+  breadcrumbs?: readonly { name: string; path: string }[];
 }) {
   return (
     <section className="av-hero av-hero-inner">
       <ArcBandsBackground />
       <div className="av-wrap">
+        {breadcrumbs?.length ? (
+          <nav className="av-breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              {breadcrumbs.map((item, index) => (
+                <li key={item.path}>
+                  {index === breadcrumbs.length - 1 ? (
+                    <span aria-current="page">{item.name}</span>
+                  ) : (
+                    <a href={item.path}>{item.name}</a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : null}
         <h1>{title}</h1>
         <p className="av-lead">{description}</p>
         {children}
