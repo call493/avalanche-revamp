@@ -359,84 +359,90 @@ a {
 }
 
 .av-header {
+  --av-header-height: 4rem;
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in oklab, var(--site-nav) 94%, transparent);
-  color: var(--site-nav-text);
-  border-bottom: 1px solid color-mix(in oklab, var(--site-nav-text) 12%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--site-nav-text) 8%, transparent),
-    0 18px 36px -34px color-mix(in oklab, var(--site-nav) 90%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  background: color-mix(in oklab, var(--site-paper) 88%, transparent);
+  color: var(--site-ink);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .av-header {
-    background: var(--site-nav);
+    background: var(--site-paper);
   }
 }
 
 .av-header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 2rem;
   width: min(100% - 2.5rem, 70rem);
-  min-height: 4.75rem;
+  min-height: var(--av-header-height);
   margin-inline: auto;
 }
 
 .av-brand {
   display: inline-flex;
   flex: 0 0 auto;
+  justify-self: start;
   align-items: center;
+  gap: 0.55rem;
+  color: var(--site-ink);
   text-decoration: none;
 }
 
 .av-brand img {
   display: block;
-  width: 4.5rem;
-  height: 2.7rem;
+  width: 3.25rem;
+  height: 1.95rem;
   object-fit: contain;
+  filter: brightness(0) saturate(100%);
+}
+
+.av-brand-wordmark {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .av-desktop-nav {
   display: flex;
+  justify-self: center;
   align-items: center;
-  justify-content: flex-end;
-  gap: 1.25rem;
+  gap: 1.75rem;
+}
+
+.av-header-actions {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .av-nav-link {
   display: inline-flex;
-  min-height: 2.45rem;
+  min-height: 2rem;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  color: var(--site-nav-text);
+  color: var(--site-ink-soft);
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 160ms var(--ease-out);
+  transition: color 160ms ease;
 }
 
 .av-nav-link.is-active {
-  background: var(--site-paper);
   color: var(--site-ink);
-}
-
-.av-nav-link:active {
-  transform: scale(0.98);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .av-nav-link:hover {
-    background: var(--site-paper);
     color: var(--site-ink);
   }
 }
@@ -486,6 +492,29 @@ a {
   }
 }
 
+.av-header .av-button-contact {
+  min-height: 2.25rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--site-ink);
+  color: var(--site-paper);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.av-header .av-button-contact[aria-current="page"] {
+  background: var(--site-saffron);
+  color: var(--site-action-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .av-header .av-button-contact:hover {
+    background: color-mix(in oklab, var(--site-ink) 82%, var(--site-paper));
+    color: var(--site-paper);
+  }
+}
+
 .av-button-primary {
   background: var(--site-saffron);
   color: var(--site-action-text);
@@ -521,9 +550,9 @@ a {
 
 .av-menu-toggle {
   display: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: var(--site-nav-text);
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--site-ink);
   transition:
     background-color 160ms ease,
     color 160ms ease,
@@ -541,8 +570,8 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .av-menu-toggle:hover {
-    background: color-mix(in oklab, var(--site-nav-text) 10%, transparent);
-    color: var(--site-nav-text);
+    background: color-mix(in oklab, var(--site-ink) 6%, transparent);
+    color: var(--site-ink);
   }
 }
 
@@ -1582,14 +1611,6 @@ a {
     flex: 1 1 10rem;
   }
 
-  .av-desktop-nav {
-    gap: 0.35rem;
-  }
-
-  .av-nav-link {
-    padding-inline: 0.6rem;
-  }
-
   .av-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1618,8 +1639,21 @@ a {
 }
 
 @media (max-width: 700px) {
+  .av-header {
+    --av-header-height: 3.75rem;
+  }
+
   .av-header-inner {
-    min-height: 4.25rem;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .av-header-actions {
+    gap: 0;
+  }
+
+  .av-header-actions .av-button-contact {
+    display: none;
   }
 
   .av-desktop-nav {
@@ -1637,15 +1671,15 @@ a {
     left: 0;
     z-index: 1;
     display: flex;
-    max-height: calc(100dvh - 4.25rem);
+    max-height: calc(100dvh - var(--av-header-height));
     flex-direction: column;
     align-items: stretch;
     gap: 0.25rem;
     overflow-y: auto;
     padding: 0.35rem 1rem 1.25rem;
-    border-bottom: 1px solid color-mix(in oklab, var(--site-nav-text) 12%, transparent);
-    background: var(--site-nav);
-    box-shadow: 0 20px 45px color-mix(in oklab, var(--site-ink) 22%, transparent);
+    border-bottom: 1px solid var(--site-line);
+    background: var(--site-paper);
+    box-shadow: 0 24px 48px -24px color-mix(in oklab, var(--site-ink) 35%, transparent);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1676,8 +1710,8 @@ a {
     left: 0;
     z-index: 0;
     display: block;
-    height: calc(100dvh - 4.25rem);
-    background: color-mix(in oklab, var(--site-ink) 28%, transparent);
+    height: calc(100dvh - var(--av-header-height));
+    background: color-mix(in oklab, var(--site-ink) 18%, transparent);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1699,11 +1733,25 @@ a {
     justify-content: flex-start;
     min-height: 2.8rem;
     padding-inline: 0.75rem;
+    border-radius: var(--radius);
+    color: var(--site-ink-soft);
+  }
+
+  .av-mobile-nav .av-nav-link.is-active {
+    background: var(--site-mint);
+    color: var(--site-ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .av-mobile-nav .av-nav-link:hover {
+      background: var(--site-mint);
+      color: var(--site-ink);
+    }
   }
 
   .av-mobile-nav .av-button-contact {
     align-self: flex-start;
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     margin-top: 0.4rem;
   }
 
@@ -1842,13 +1890,13 @@ a {
 
 @media (prefers-reduced-transparency: reduce) {
   .av-header {
-    background: var(--site-nav);
+    background: var(--site-paper);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   .av-nav-scrim {
-    background: color-mix(in oklab, var(--site-ink) 38%, transparent);
+    background: color-mix(in oklab, var(--site-ink) 18%, transparent);
   }
 
   .av-footer-panel {
@@ -1858,8 +1906,8 @@ a {
 
 @media (prefers-contrast: more) {
   .av-header {
-    background: var(--site-nav);
-    border-bottom-color: var(--site-nav-text);
+    border-bottom: 1px solid var(--site-ink);
+    background: var(--site-paper);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
