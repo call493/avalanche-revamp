@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
-import { ArcBandsBackground } from "@/components/arc-bands-background";
+import { DotGridPattern } from "@/components/dot-grid-pattern";
 import { Button } from "@/components/ui/button";
 import {
   SITE_NAME,
@@ -318,7 +318,7 @@ export function PageHero({
 }) {
   return (
     <section className="av-hero av-hero-inner">
-      <ArcBandsBackground />
+      <DotGridPattern aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" />
       <div className="av-wrap">
         {breadcrumbs?.length ? (
           <nav className="av-breadcrumbs" aria-label="Breadcrumb">
