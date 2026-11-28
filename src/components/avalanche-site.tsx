@@ -226,19 +226,15 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 export function PageHero({
   title,
   description,
-  home = false,
-  background,
   children,
 }: {
   title: ReactNode;
   description: string;
-  home?: boolean;
-  background?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className={`av-hero${home ? " av-hero-home" : " av-hero-inner"}`}>
-      {background ?? (home ? null : <ArcBandsBackground />)}
+    <section className="av-hero av-hero-inner">
+      <ArcBandsBackground />
       <div className="av-wrap">
         <h1>{title}</h1>
         <p className="av-lead">{description}</p>

@@ -1,14 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import {
-  ContactCta,
-  PageHero,
-  pageHead,
-  ProcessSteps,
-  TextLink,
-} from "@/components/avalanche-site";
-import DotField from "@/components/dot-field";
+import { AvalancheHero } from "@/components/avalanche-hero";
+import { ContactCta, pageHead, ProcessSteps } from "@/components/avalanche-site";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -23,24 +17,7 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <main id="main-content">
-      <PageHero
-        home
-        background={<DotField />}
-        title={
-          <>
-            <span className="av-title-line">We scale your reach,</span>
-            <span className="av-title-line">A click at a time</span>
-          </>
-        }
-        description="At Avalanche Revamp, we are committed to providing exceptional web development solutions that extend your global reach. Through tailored solutions, we get more eyes on your brand."
-      >
-        <div className="av-button-row">
-          <Button asChild className="av-button av-button-primary">
-            <Link to="/contact">Book a free consultation</Link>
-          </Button>
-          <TextLink to="/portfolio">See our work</TextLink>
-        </div>
-      </PageHero>
+      <AvalancheHero />
 
       <section className="av-section">
         <div className="av-wrap">

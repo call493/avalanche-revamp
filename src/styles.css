@@ -80,6 +80,42 @@
   --color-site-saffron: var(--site-saffron);
   --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --font-wordmark: "Bitcount Single", "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --color-brand: var(--brand, oklch(0.72 0.2 352.53));
+  --color-green: var(--green);
+  --color-thumb: var(--thumb);
+  --color-blue-fg: var(--blue-fg);
+  --color-amber-fg: var(--amber-fg);
+  --color-btn-drop: var(--btn-drop, rgb(0 0 0 / 0.4));
+  --color-green-fg: var(--green-fg);
+  --color-on-brand: var(--on-brand, #fff);
+  --color-btn-sheen: var(--btn-sheen, rgb(255 255 255 / 0.2));
+  --color-smooth-50: var(--smooth-50);
+  --color-blue-hover: var(--blue-hover);
+  --color-smooth-100: var(--smooth-100);
+  --color-smooth-200: var(--smooth-200);
+  --color-smooth-300: var(--smooth-300);
+  --color-smooth-400: var(--smooth-400);
+  --color-smooth-500: var(--smooth-500);
+  --color-smooth-600: var(--smooth-600);
+  --color-smooth-700: var(--smooth-700);
+  --color-smooth-800: var(--smooth-800);
+  --color-smooth-900: var(--smooth-900);
+  --color-smooth-950: var(--smooth-950);
+  --color-amber-hover: var(--amber-hover);
+  --color-brand-light: var(--brand-light, oklch(0.78 0.15 352.53));
+  --color-green-hover: var(--green-hover);
+  --color-smooth-1000: var(--smooth-1000);
+  --color-brand-lighter: var(--brand-lighter, oklch(0.85 0.1 352.53));
+  --color-destructive-fg: var(--destructive-fg, #fff);
+  --color-brand-secondary: var(--brand-secondary, oklch(0.66 0.21 354.31));
+  --color-destructive-top: var(--destructive-top, #fd4b4e);
+  --color-destructive-edge: var(--destructive-edge, #f61418);
+  --color-destructive-hover: var(
+    --destructive-hover,
+    color-mix(in oklab, var(--color-destructive) 85%, black)
+  );
 }
 
 :root {
@@ -145,6 +181,28 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --blue: oklch(0.62 0.19 256);
+  --amber: oklch(0.77 0.16 75);
+  --green: oklch(0.7 0.17 152);
+  --thumb: #fff;
+  --blue-fg: #fff;
+  --amber-fg: oklch(0.22 0 0);
+  --green-fg: #fff;
+  --smooth-50: oklch(0.99 0 0);
+  --blue-hover: oklch(0.56 0.2 256);
+  --smooth-100: oklch(0.972 0 0);
+  --smooth-200: oklch(0.945 0 0);
+  --smooth-300: oklch(0.91 0 0);
+  --smooth-400: oklch(0.865 0 0);
+  --smooth-500: oklch(0.81 0 0);
+  --smooth-600: oklch(0.74 0 0);
+  --smooth-700: oklch(0.66 0 0);
+  --smooth-800: oklch(0.56 0 0);
+  --smooth-900: oklch(0.47 0 0);
+  --smooth-950: oklch(0.36 0 0);
+  --amber-hover: oklch(0.71 0.17 70);
+  --green-hover: oklch(0.64 0.18 152);
+  --smooth-1000: oklch(0.22 0 0);
 }
 
 .dark {
@@ -191,6 +249,28 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --blue: oklch(0.66 0.18 256);
+  --amber: oklch(0.8 0.15 75);
+  --green: oklch(0.73 0.16 152);
+  --thumb: #fff;
+  --blue-fg: #fff;
+  --amber-fg: oklch(0.2 0 0);
+  --green-fg: oklch(0.2 0 0);
+  --smooth-50: oklch(0.2 0 0);
+  --blue-hover: oklch(0.72 0.16 256);
+  --smooth-100: oklch(0.235 0 0);
+  --smooth-200: oklch(0.275 0 0);
+  --smooth-300: oklch(0.315 0 0);
+  --smooth-400: oklch(0.36 0 0);
+  --smooth-500: oklch(0.41 0 0);
+  --smooth-600: oklch(0.47 0 0);
+  --smooth-700: oklch(0.55 0 0);
+  --smooth-800: oklch(0.66 0 0);
+  --smooth-900: oklch(0.74 0 0);
+  --smooth-950: oklch(0.85 0 0);
+  --amber-hover: oklch(0.85 0.14 72);
+  --green-hover: oklch(0.79 0.15 152);
+  --smooth-1000: oklch(0.96 0 0);
 }
 
 @layer base {
@@ -493,39 +573,51 @@ a {
   padding-block: 5.5rem 4rem;
 }
 
-.av-hero-home .av-wrap {
+.av-hero-inner .av-wrap {
   position: relative;
   z-index: 1;
-  padding-block: 8rem 5.5rem;
 }
 
-.av-hero-home {
-  min-height: 34rem;
+.av-hero-flow {
+  border-bottom: 1px solid var(--site-line);
+  background: var(--site-paper);
+}
+
+.av-hero-flow-stage {
+  position: relative;
+  height: clamp(28rem, calc(100svh - 17rem), 48rem);
   overflow: hidden;
+  border-bottom: 1px solid var(--site-line);
+  background: var(--site-paper);
 }
 
-.av-hero-home::before {
-  content: none;
-}
-
-.av-dot-field {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  color: var(--site-link);
-  mask-image: radial-gradient(ellipse 82% 78% at 50% 45%, var(--site-ink) 32%, transparent 100%);
-}
-
-.av-dot-field canvas {
-  display: block;
+.av-hero-flow-field {
   width: 100%;
   height: 100%;
 }
 
-.av-hero-inner .av-wrap {
-  position: relative;
-  z-index: 1;
+.av-hero-flow-bar {
+  display: flex;
+  width: min(100% - 2.5rem, 70rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-inline: auto;
+  padding-block: 1.65rem 2rem;
+}
+
+.av-hero-flow-bar p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.av-hero-flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .av-arc-bands {
@@ -629,17 +721,6 @@ a {
   font-weight: 700;
   letter-spacing: var(--tracking-h1);
   line-height: var(--leading-h1);
-}
-
-.av-hero-home h1 {
-  max-width: 24ch;
-  font-size: var(--text-display);
-  letter-spacing: var(--tracking-display);
-  line-height: var(--leading-display);
-}
-
-.av-title-line {
-  display: block;
 }
 
 .av-lead {
@@ -1487,8 +1568,18 @@ a {
 }
 
 @media (max-width: 900px) {
-  .av-hero-home h1 {
-    font-size: 3.5rem;
+  .av-hero-flow-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .av-hero-flow-actions {
+    width: 100%;
+  }
+
+  .av-hero-flow-actions .av-button {
+    flex: 1 1 10rem;
   }
 
   .av-desktop-nav {
@@ -1621,24 +1712,21 @@ a {
     width: min(100% - 2rem, 70rem);
   }
 
-  .av-hero .av-wrap,
-  .av-hero-home .av-wrap {
+  .av-hero .av-wrap {
     padding-block: 4.25rem 3.5rem;
   }
 
-  .av-hero-home {
-    min-height: 29rem;
-  }
-
-  .av-hero h1,
-  .av-hero-home h1 {
+  .av-hero h1 {
     max-width: 16ch;
     font-size: 2.5rem;
   }
 
-  .av-hero-home h1 {
-    max-width: 22ch;
-    font-size: 2.5rem;
+  .av-hero-flow-stage {
+    height: clamp(20rem, calc(100svh - 14rem), 30rem);
+  }
+
+  .av-hero-flow-bar {
+    padding-block: 1.5rem 2rem;
   }
 
   .av-lead {
