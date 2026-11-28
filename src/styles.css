@@ -78,8 +78,10 @@
   --color-site-muted: var(--site-muted);
   --color-site-link: var(--site-link);
   --color-site-saffron: var(--site-saffron);
-  --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --font-wordmark: "Bitcount Single", "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-heading: "Bitcount Single", "Instrument Sans", sans-serif;
+  --font-sans: var(--font-body);
+  --font-wordmark: var(--font-heading);
   --color-blue: var(--blue);
   --color-amber: var(--amber);
   --color-brand: var(--brand, oklch(0.72 0.2 352.53));
@@ -292,7 +294,7 @@ html {
 body {
   background: var(--site-paper);
   color: var(--site-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   font-optical-sizing: auto;
   line-height: 1.65;
@@ -302,9 +304,11 @@ body {
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   color: var(--site-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-weight: 700;
   letter-spacing: var(--tracking-h3);
   line-height: var(--leading-h3);
@@ -404,7 +408,7 @@ a {
 }
 
 .av-brand-wordmark {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -454,7 +458,7 @@ a {
   border: 2px solid transparent;
   border-radius: var(--radius);
   box-shadow: none;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
@@ -1028,7 +1032,7 @@ a {
   display: block;
   margin-bottom: 0.5rem;
   content: counter(project-step);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1;
@@ -1203,7 +1207,7 @@ a {
 
 .av-portfolio-title {
   color: var(--site-link);
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
   text-decoration-thickness: 2px;
@@ -1367,7 +1371,7 @@ a {
   height: 100%;
   place-items: center;
   color: var(--site-ink);
-  font-family: var(--font-wordmark);
+  font-family: var(--font-body);
   font-size: clamp(2.25rem, 5vw, 4rem);
   line-height: 0.9;
   opacity: 0.65;
@@ -1693,7 +1697,7 @@ a {
   padding: 0.75rem 0 0.75rem 1.25rem;
   border-left: 4px solid var(--site-saffron);
   color: var(--site-muted);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 1.35rem;
 }
 
@@ -1762,7 +1766,7 @@ a {
 }
 
 .av-footer-wordmark {
-  font-family: var(--font-wordmark);
+  font-family: var(--font-body);
   font-size: clamp(1rem, 1.5vw, 1.35rem);
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -1801,7 +1805,7 @@ a {
 .av-footer-nav h2 {
   margin: 0;
   color: var(--site-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: 1.05rem;
 }
 
@@ -1838,7 +1842,7 @@ a {
   gap: 1.25rem;
   overflow: hidden;
   color: color-mix(in oklab, var(--site-ink) 16%, transparent);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-weight: 700;
   line-height: 0.78;
   white-space: nowrap;
