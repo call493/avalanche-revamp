@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { AvalancheHero } from "@/components/avalanche-hero";
 import { ContactCta, pageHead, ProcessSteps } from "@/components/avalanche-site";
+import { WhatWeDo } from "@/components/what-we-do";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -19,92 +20,7 @@ function HomePage() {
     <main id="main-content">
       <AvalancheHero />
 
-      <section className="av-section">
-        <div className="av-wrap">
-          <header className="av-section-heading">
-            <h2>What we do</h2>
-            <p>
-              Hire us for a single project or for the whole journey from brand to launch to growth.
-            </p>
-          </header>
-          <div className="av-service-list">
-            <Link
-              className="av-service-row"
-              to="/services"
-              hash="graphic-design"
-              aria-label="Graphic design services"
-            >
-              <h3>
-                Graphic design
-                <span className="av-service-arrow" aria-hidden="true">
-                  →
-                </span>
-              </h3>
-              <div>
-                <p>
-                  Brand identity, marketing material and interfaces that make you memorable and
-                  drive leads
-                </p>
-                <ul>
-                  <li>Brand identity and logo design</li>
-                  <li>Marketing and print material</li>
-                  <li>Interface and UX design</li>
-                </ul>
-              </div>
-            </Link>
-            <Link
-              className="av-service-row"
-              to="/services"
-              hash="web-development"
-              aria-label="Web development services"
-            >
-              <h3>
-                Web development
-                <span className="av-service-arrow" aria-hidden="true">
-                  →
-                </span>
-              </h3>
-              <div>
-                <p>
-                  Websites and web applications built on scalable architectures, tested for speed
-                  and security, and ready for ten times today&apos;s traffic.
-                </p>
-                <ul>
-                  <li>Custom sites and web apps</li>
-                  <li>Joomla and WordPress builds</li>
-                  <li>E-commerce and integrations</li>
-                  <li>Performance and security</li>
-                  <li>Ongoing maintenance</li>
-                </ul>
-              </div>
-            </Link>
-            <Link
-              className="av-service-row"
-              to="/services"
-              hash="web-analytics"
-              aria-label="Web analytics services"
-            >
-              <h3>
-                Web analytics
-                <span className="av-service-arrow" aria-hidden="true">
-                  →
-                </span>
-              </h3>
-              <div>
-                <p>
-                  Tracking and reporting that show which pages, campaigns and designs earn their
-                  keep, explained in plain language.
-                </p>
-                <ul>
-                  <li>Google Analytics</li>
-                  <li>Google Search Console</li>
-                  <li>Monthly reports</li>
-                </ul>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <WhatWeDo />
 
       <section className="av-section">
         <div className="av-wrap">
