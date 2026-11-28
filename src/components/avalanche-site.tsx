@@ -147,18 +147,19 @@ function SiteHeader() {
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Button>
       </div>
-      {menuOpen ? <div className="av-nav-scrim" aria-hidden="true" /> : null}
-      {menuOpen ? (
-        <nav
-          ref={navRef}
-          className="av-mobile-nav"
-          id="av-mobile-navigation"
-          aria-label="Mobile navigation"
-        >
-          {navigation.map((item) => renderLink(item, true))}
-          {contactLink(true)}
-        </nav>
-      ) : null}
+      <div className="av-nav-scrim" data-open={menuOpen ? "true" : "false"} aria-hidden="true" />
+      <nav
+        ref={navRef}
+        className="av-mobile-nav"
+        id="av-mobile-navigation"
+        data-open={menuOpen ? "true" : "false"}
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        {navigation.map((item) => renderLink(item, true))}
+        {contactLink(true)}
+      </nav>
     </header>
   );
 }
@@ -225,19 +226,15 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 export function PageHero({
   title,
   description,
-  home = false,
-  background,
   children,
 }: {
   title: ReactNode;
   description: string;
-  home?: boolean;
-  background?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className={`av-hero${home ? " av-hero-home" : " av-hero-inner"}`}>
-      {background ?? (home ? null : <ArcBandsBackground />)}
+    <section className="av-hero av-hero-inner">
+      <ArcBandsBackground />
       <div className="av-wrap">
         <h1>{title}</h1>
         <p className="av-lead">{description}</p>

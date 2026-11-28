@@ -69,11 +69,32 @@ function ContactPage() {
     if (error && Object.keys(fieldErrors).length === 0) setError("");
   }, [error, fieldErrors]);
 
-  function clearFieldError(field: ContactField) {
+  function validateField(field: ContactField, value: string) {
+    const result = contactSchema.shape[field].safeParse(value);
+    return result.success ? "" : (result.error.issues[0]?.message ?? "Check this field.");
+  }
+
+  function handleFieldBlur(field: ContactField, value: string) {
+    const message = validateField(field, value);
+    setFieldErrors((current) => {
+      if (!message) {
+        if (!current[field]) return current;
+        const next = { ...current };
+        delete next[field];
+        return next;
+      }
+      if (current[field] === message) return current;
+      return { ...current, [field]: message };
+    });
+  }
+
+  function handleFieldChange(field: ContactField, value: string) {
     setFieldErrors((current) => {
       if (!current[field]) return current;
+      const message = validateField(field, value);
       const next = { ...current };
-      delete next[field];
+      if (message) next[field] = message;
+      else delete next[field];
       return next;
     });
   }
@@ -183,7 +204,8 @@ function ContactPage() {
                     required
                     aria-invalid={Boolean(fieldErrors.name)}
                     aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
-                    onChange={() => clearFieldError("name")}
+                    onChange={(event) => handleFieldChange("name", event.currentTarget.value)}
+                    onBlur={(event) => handleFieldBlur("name", event.currentTarget.value)}
                   />
                   {fieldErrors.name ? (
                     <p className="av-field-error" id="contact-name-error">
@@ -202,7 +224,8 @@ function ContactPage() {
                     required
                     aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
-                    onChange={() => clearFieldError("email")}
+                    onChange={(event) => handleFieldChange("email", event.currentTarget.value)}
+                    onBlur={(event) => handleFieldBlur("email", event.currentTarget.value)}
                   />
                   {fieldErrors.email ? (
                     <p className="av-field-error" id="contact-email-error">
@@ -220,7 +243,8 @@ function ContactPage() {
                   maxLength={150}
                   aria-invalid={Boolean(fieldErrors.company)}
                   aria-describedby={fieldErrors.company ? "contact-company-error" : undefined}
-                  onChange={() => clearFieldError("company")}
+                  onChange={(event) => handleFieldChange("company", event.currentTarget.value)}
+                  onBlur={(event) => handleFieldBlur("company", event.currentTarget.value)}
                 />
                 {fieldErrors.company ? (
                   <p className="av-field-error" id="contact-company-error">
@@ -237,7 +261,8 @@ function ContactPage() {
                     defaultValue={services[0]}
                     aria-invalid={Boolean(fieldErrors.service)}
                     aria-describedby={fieldErrors.service ? "contact-service-error" : undefined}
-                    onChange={() => clearFieldError("service")}
+                    onChange={(event) => handleFieldChange("service", event.currentTarget.value)}
+                    onBlur={(event) => handleFieldBlur("service", event.currentTarget.value)}
                   >
                     {services.map((service) => (
                       <option key={service} value={service}>
@@ -259,7 +284,8 @@ function ContactPage() {
                     defaultValue={budgets[0]}
                     aria-invalid={Boolean(fieldErrors.budget)}
                     aria-describedby={fieldErrors.budget ? "contact-budget-error" : undefined}
-                    onChange={() => clearFieldError("budget")}
+                    onChange={(event) => handleFieldChange("budget", event.currentTarget.value)}
+                    onBlur={(event) => handleFieldBlur("budget", event.currentTarget.value)}
                   >
                     {budgets.map((budget) => (
                       <option key={budget} value={budget}>
@@ -283,7 +309,8 @@ function ContactPage() {
                   required
                   aria-invalid={Boolean(fieldErrors.message)}
                   aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
-                  onChange={() => clearFieldError("message")}
+                  onChange={(event) => handleFieldChange("message", event.currentTarget.value)}
+                  onBlur={(event) => handleFieldBlur("message", event.currentTarget.value)}
                 />
                 {fieldErrors.message ? (
                   <p className="av-field-error" id="contact-message-error">
