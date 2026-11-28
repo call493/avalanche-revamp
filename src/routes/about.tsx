@@ -25,13 +25,19 @@ function AboutPage() {
             <h2>Our story</h2>
             <p>
               Avalanche Revamp started in 2024 when{" "}
-              <a href="https://call493.github.io/mandara">Braxton Mandara</a> noticed that good design was often wasted on slow, fragile websites, and solid websites were let down by weak branding. Clients were juggling separate designers, developers and analysts who rarely talked to each other.
+              <a href="https://call493.github.io/mandara">Braxton Mandara</a> noticed that good
+              design was often wasted on slow, fragile websites, and solid websites were let down by
+              weak branding. Clients were juggling separate designers, developers and analysts who
+              rarely talked to each other.
             </p>
             <p>
-              We set out to fix that by putting all three disciplines in one team. Today we work with start-ups, retailers and professional firms to build brands and web platforms that look sharp, load fast and can be measured.
+              We set out to fix that by putting all three disciplines in one team. Today we work
+              with start-ups, retailers and professional firms to build brands and web platforms
+              that look sharp, load fast and can be measured.
             </p>
             <p>
-              We stay small on purpose. You work directly with the people doing the work, and we only take on projects where we can make a real difference.
+              We stay small on purpose. You work directly with the people doing the work, and we
+              only take on projects where we can make a real difference.
             </p>
           </div>
           <dl className="av-facts">
@@ -66,7 +72,10 @@ function AboutPage() {
             </article>
             <article className="av-point">
               <h3>Honest advice</h3>
-              <p>If something will not work for your goals, we say so, even when it means a smaller project.</p>
+              <p>
+                If something will not work for your goals, we say so, even when it means a smaller
+                project.
+              </p>
             </article>
             <article className="av-point">
               <h3>Measured results</h3>

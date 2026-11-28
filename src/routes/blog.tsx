@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import growthArticle from "@/assets/growth-article.jpg.asset.json";
-import { Button } from "@/components/ui/button";
 import { ContactCta, PageHero, pageHead } from "@/components/avalanche-site";
 
 export const Route = createFileRoute("/blog")({
@@ -21,7 +20,8 @@ function BlogPage() {
         title={
           <>
             Our Insights
-            <br />&amp; Articles
+            <br />
+            &amp; Articles
           </>
         }
         description="Expert perspectives on web architecture, scaling, and digital growth."
@@ -30,7 +30,12 @@ function BlogPage() {
         <div className="av-wrap">
           <article className="av-post-card">
             <div className="av-post-art">
-              <img src={growthArticle.url} alt="A person looking toward the horizon through a telescope" />
+              <img
+                src={growthArticle.url}
+                alt="A person looking toward the horizon through a telescope"
+                loading="lazy"
+                decoding="async"
+              />
               <span className="av-post-latest">Latest</span>
             </div>
             <div className="av-post-copy">
@@ -39,9 +44,9 @@ function BlogPage() {
                 <Link to="/website-growth">5 signs your website can&apos;t handle growth</Link>
               </h2>
               <p>Your website works fine today...</p>
-              <Button asChild className="av-button av-button-primary">
-                <Link to="/website-growth">Read more</Link>
-              </Button>
+              <span className="av-button av-button-primary av-post-button" aria-hidden="true">
+                Read more
+              </span>
             </div>
           </article>
         </div>

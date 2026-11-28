@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
-import avalancheLogo from "@/assets/avalanche-logo.png.asset.json";
+import { ArcBandsBackground } from "@/components/arc-bands-background";
 import { Button } from "@/components/ui/button";
 
 const navigation = [
@@ -72,6 +72,32 @@ export function pageHead(
 function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (toggleRef.current?.contains(target) || navRef.current?.contains(target)) return;
+      setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("click", handleClick);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleClick);
+    };
+  }, [menuOpen]);
 
   const renderLink = (item: (typeof navigation)[number], mobile = false) => (
     <Link
@@ -101,13 +127,14 @@ function SiteHeader() {
     <header className="av-header" id="top">
       <div className="av-header-inner">
         <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-          <img src={avalancheLogo.url} alt="Avalanche Revamp" />
+          <img src="/favicon.png" alt="Avalanche Revamp" />
         </Link>
         <nav className="av-desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => renderLink(item))}
           {contactLink()}
         </nav>
         <Button
+          ref={toggleRef}
           type="button"
           variant="ghost"
           size="icon"
@@ -120,8 +147,14 @@ function SiteHeader() {
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Button>
       </div>
+      {menuOpen ? <div className="av-nav-scrim" aria-hidden="true" /> : null}
       {menuOpen ? (
-        <nav className="av-mobile-nav" id="av-mobile-navigation" aria-label="Mobile navigation">
+        <nav
+          ref={navRef}
+          className="av-mobile-nav"
+          id="av-mobile-navigation"
+          aria-label="Mobile navigation"
+        >
           {navigation.map((item) => renderLink(item, true))}
           {contactLink(true)}
         </nav>
@@ -138,7 +171,7 @@ function SiteFooter() {
           <div className="av-footer-main">
             <div className="av-footer-brand">
               <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-                <img src={avalancheLogo.url} alt="" />
+                <img src="/favicon.png" alt="" loading="lazy" decoding="async" />
                 <span className="av-footer-wordmark">Avalanche Revamp</span>
               </Link>
               <p>We scale your reach, a click at a time.</p>
@@ -204,7 +237,7 @@ export function PageHero({
 }) {
   return (
     <section className={`av-hero${home ? " av-hero-home" : " av-hero-inner"}`}>
-      {background}
+      {background ?? (home ? null : <ArcBandsBackground />)}
       <div className="av-wrap">
         <h1>{title}</h1>
         <p className="av-lead">{description}</p>

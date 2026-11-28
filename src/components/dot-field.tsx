@@ -172,7 +172,8 @@ export default function DotField() {
     };
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (reduceMotion || (event.target instanceof Element && event.target.closest("a, button"))) return;
+      if (reduceMotion || (event.target instanceof Element && event.target.closest("a, button")))
+        return;
       const bounds = root.getBoundingClientRect();
       const x = event.clientX - bounds.left;
       const y = event.clientY - bounds.top;
