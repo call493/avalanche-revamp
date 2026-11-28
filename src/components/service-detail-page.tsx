@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { ArrowUpRight } from "@/components/arrow-up-right";
 import { Button } from "@/components/ui/button";
 import { ContactCta, PageHero, ProcessSteps } from "@/components/avalanche-site";
 import { getArticleBySlug } from "@/content/articles";
@@ -91,7 +92,9 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                 <span className="av-related-kicker">Insight</span>
                 <h3>{article.title}</h3>
                 <p>{article.excerpt}</p>
-                <span className="av-related-link">Read the article →</span>
+                <span className="av-related-link">
+                  Read the article <ArrowUpRight className="av-arrow" />
+                </span>
               </Link>
             ))}
             {relatedCaseStudies.map((caseStudy) => (
@@ -104,7 +107,9 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                 <span className="av-related-kicker">Case study</span>
                 <h3>{caseStudy.title}</h3>
                 <p>{caseStudy.summary}</p>
-                <span className="av-related-link">Read the case study →</span>
+                <span className="av-related-link">
+                  Read the case study <ArrowUpRight className="av-arrow" />
+                </span>
               </Link>
             ))}
             {relatedCaseStudies.length === 0 ? (
@@ -112,7 +117,9 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                 <span className="av-related-kicker">Work</span>
                 <h3>See recent projects</h3>
                 <p>Browse the portfolio to see how design, code and measurement meet.</p>
-                <span className="av-related-link">Visit the portfolio →</span>
+                <span className="av-related-link">
+                  Visit the portfolio <ArrowUpRight className="av-arrow" />
+                </span>
               </Link>
             ) : null}
           </div>
