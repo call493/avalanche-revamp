@@ -79,9 +79,9 @@
   --color-site-link: var(--site-link);
   --color-site-saffron: var(--site-saffron);
   --font-body: "Instrument Sans", system-ui, sans-serif;
-  --font-heading: "Bitcount Single", "Instrument Sans", sans-serif;
+  --font-heading: var(--font-body);
   --font-sans: var(--font-body);
-  --font-wordmark: var(--font-heading);
+  --font-wordmark: var(--font-body);
   --color-blue: var(--blue);
   --color-amber: var(--amber);
   --color-brand: var(--brand, oklch(0.72 0.2 352.53));
