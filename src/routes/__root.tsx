@@ -85,7 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Avalanche Revamp brings brand design, web development, and analytics together.",
       },
       { name: "author", content: "Avalanche Revamp" },
-      { property: "og:title", content: "Avalanche Revamp — Design, web development, and analytics" },
+      {
+        property: "og:title",
+        content: "Avalanche Revamp — Design, web development, and analytics",
+      },
       {
         property: "og:description",
         content: "Avalanche Revamp brings brand design, web development, and analytics together.",
@@ -102,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Instrument+Sans:wght@400..700&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],

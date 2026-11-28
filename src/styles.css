@@ -79,11 +79,17 @@
   --color-site-link: var(--site-link);
   --color-site-saffron: var(--site-saffron);
   --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-wordmark: "Bitcount Single", "Instrument Sans", "Segoe UI", system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.15rem, 1.5vw, 1.25rem);
+  --text-h3: clamp(1.75rem, 2.4vw, 2rem);
+  --text-h2: clamp(2.5rem, 3.2vw, 2.75rem);
+  --text-h1: clamp(3rem, 5.2vw, 3.75rem);
+  --text-display: clamp(3.5rem, 6.6vw, 4.75rem);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -198,7 +204,7 @@ body {
   background: var(--site-paper);
   color: var(--site-ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.65;
   overflow-x: clip;
 }
@@ -208,9 +214,9 @@ h2,
 h3,
 h4 {
   color: var(--site-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -597,14 +603,15 @@ a {
 .av-hero h1 {
   max-width: 20ch;
   margin: 0;
-  font-size: 3.75rem;
-  font-weight: 800;
+  font-size: var(--text-h1);
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
 .av-hero-home h1 {
   max-width: 24ch;
-  font-size: 4.75rem;
+  font-size: var(--text-display);
 }
 
 .av-title-line {
@@ -615,7 +622,7 @@ a {
   max-width: 54ch;
   margin: 1.6rem 0 0;
   color: var(--site-muted);
-  font-size: 1.25rem;
+  font-size: var(--text-lead);
   line-height: 1.55;
 }
 
@@ -640,7 +647,8 @@ a {
 .av-featured h2,
 .av-cta-band h2 {
   margin: 0 0 0.75rem;
-  font-size: 2.75rem;
+  font-size: var(--text-h2);
+  letter-spacing: -0.025em;
   line-height: 1.08;
 }
 
@@ -686,7 +694,7 @@ a {
   justify-content: flex-start;
   gap: 0.65rem;
   margin: 0;
-  font-size: 2rem;
+  font-size: var(--text-h3);
   line-height: 1.15;
 }
 
@@ -778,9 +786,9 @@ a {
   display: block;
   margin-bottom: 0.5rem;
   content: counter(project-step);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 2.25rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -953,7 +961,7 @@ a {
 
 .av-portfolio-title {
   color: var(--site-link);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 2rem;
   font-weight: 700;
   text-decoration-thickness: 2px;
@@ -1249,7 +1257,7 @@ a {
   padding: 0.75rem 0 0.75rem 1.25rem;
   border-left: 4px solid var(--site-saffron);
   color: var(--site-muted);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
 }
 
@@ -1297,7 +1305,7 @@ a {
 
 .av-footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 0.85fr));
+  grid-template-columns: minmax(15.25rem, 1.5fr) repeat(4, minmax(0, 0.8fr));
   gap: 1.75rem;
   align-items: start;
 }
@@ -1314,9 +1322,12 @@ a {
 }
 
 .av-footer-wordmark {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-family: var(--font-wordmark);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .av-footer-brand p {
@@ -1350,7 +1361,7 @@ a {
 .av-footer-nav h2 {
   margin: 0;
   color: var(--site-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
 }
 
@@ -1387,8 +1398,8 @@ a {
   gap: 1.25rem;
   overflow: hidden;
   color: color-mix(in oklab, var(--site-ink) 16%, transparent);
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-weight: 700;
   line-height: 0.78;
   white-space: nowrap;
 }
@@ -1420,6 +1431,21 @@ a {
   text-decoration: none;
 }
 
+@media (max-width: 1050px) {
+  .av-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .av-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .av-footer-wordmark {
+    font-size: clamp(1rem, 5vw, 1.35rem);
+  }
+}
+
 @media (max-width: 900px) {
   .av-hero-home h1 {
     font-size: 3.5rem;
@@ -1443,15 +1469,6 @@ a {
 
   .av-footer-panel {
     padding: 3rem 2rem 9rem;
-  }
-
-  .av-footer-main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
-  }
-
-  .av-footer-brand {
-    grid-column: 1 / -1;
   }
 
   .av-footer-giant {
@@ -1550,7 +1567,7 @@ a {
 
   .av-hero-home h1 {
     max-width: 22ch;
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
 
   .av-lead {

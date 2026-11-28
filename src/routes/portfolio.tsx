@@ -32,7 +32,8 @@ function PortfolioPage() {
                 <strong>The challenge.</strong> Slow website page loads
               </p>
               <p>
-                <strong>What we did.</strong> Rebuilt site on a scalable setup, using Webp image formats achieving faster page loads.
+                <strong>What we did.</strong> Rebuilt site on a scalable setup, using Webp image
+                formats achieving faster page loads.
               </p>
               <p>
                 <strong>The result.</strong> Faster page loads
