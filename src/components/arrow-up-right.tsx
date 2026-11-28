@@ -15,7 +15,7 @@ export function ArrowUpRight({ className }: ArrowUpRightProps) {
       focusable="false"
     >
       <path
-        d="M6 18L18 6M18 6H10M18 6V14"
+        d="M7 17L17 7M17 7H7M17 7V17"
         stroke="currentColor"
         strokeWidth={2}
         strokeLinecap="round"
