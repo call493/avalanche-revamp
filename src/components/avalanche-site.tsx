@@ -73,6 +73,7 @@ function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -83,8 +84,19 @@ function SiteHeader() {
       toggleRef.current?.focus();
     };
 
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (toggleRef.current?.contains(target) || navRef.current?.contains(target)) return;
+      setMenuOpen(false);
+    };
+
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("click", handleClick);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleClick);
+    };
   }, [menuOpen]);
 
   const renderLink = (item: (typeof navigation)[number], mobile = false) => (
@@ -135,8 +147,14 @@ function SiteHeader() {
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Button>
       </div>
+      {menuOpen ? <div className="av-nav-scrim" aria-hidden="true" /> : null}
       {menuOpen ? (
-        <nav className="av-mobile-nav" id="av-mobile-navigation" aria-label="Mobile navigation">
+        <nav
+          ref={navRef}
+          className="av-mobile-nav"
+          id="av-mobile-navigation"
+          aria-label="Mobile navigation"
+        >
           {navigation.map((item) => renderLink(item, true))}
           {contactLink(true)}
         </nav>

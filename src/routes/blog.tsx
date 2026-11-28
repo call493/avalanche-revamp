@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import growthArticle from "@/assets/growth-article.jpg.asset.json";
-import { Button } from "@/components/ui/button";
 import { ContactCta, PageHero, pageHead } from "@/components/avalanche-site";
 
 export const Route = createFileRoute("/blog")({
@@ -45,9 +44,9 @@ function BlogPage() {
                 <Link to="/website-growth">5 signs your website can&apos;t handle growth</Link>
               </h2>
               <p>Your website works fine today...</p>
-              <Button asChild className="av-button av-button-primary">
-                <Link to="/website-growth">Read more</Link>
-              </Button>
+              <span className="av-button av-button-primary av-post-button" aria-hidden="true">
+                Read more
+              </span>
             </div>
           </article>
         </div>
