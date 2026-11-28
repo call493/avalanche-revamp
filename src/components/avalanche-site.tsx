@@ -174,15 +174,6 @@ function SiteFooter() {
     <footer className="av-footer">
       <div className="av-wrap av-footer-shell">
         <div className="av-footer-panel">
-          <img
-            className="av-footer-watermark"
-            src="/favicon.png"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
           <div className="av-footer-main">
             <div className="av-footer-brand">
               <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
@@ -209,6 +200,10 @@ function SiteFooter() {
                 </ul>
               </nav>
             ))}
+          </div>
+          <div className="av-footer-giant" aria-hidden="true">
+            <span>AVALANCHE</span>
+            <span className="av-footer-giant-accent">REVAMP</span>
           </div>
         </div>
         <div className="av-footer-bottom">
