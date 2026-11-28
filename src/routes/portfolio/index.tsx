@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { ArrowUpRight } from "@/components/arrow-up-right";
 import { ContactCta, PageHero, pageHead } from "@/components/avalanche-site";
 import { caseStudies } from "@/content/case-studies";
 
@@ -56,7 +57,7 @@ function PortfolioPage() {
                 </p>
                 <p>
                   <Link to="/portfolio/$slug" params={{ slug: caseStudy.slug }}>
-                    Read the case study →
+                    Read the case study <ArrowUpRight className="av-arrow" />
                   </Link>
                 </p>
               </div>

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { ArrowUpRight } from "@/components/arrow-up-right";
 import { services } from "@/content/services";
 
 export function WhatWeDo() {
@@ -31,8 +32,8 @@ export function WhatWeDo() {
             >
               <div className="av-service-card-meta">
                 <span className="av-service-card-index">{String(index + 1).padStart(2, "0")}</span>
-                <span className="av-service-card-arrow" aria-hidden="true">
-                  ↗
+                <span className="av-service-card-arrow">
+                  <ArrowUpRight className="av-service-card-arrow-icon" />
                 </span>
               </div>
               <h3>{service.title}</h3>
@@ -43,7 +44,7 @@ export function WhatWeDo() {
                 ))}
               </ul>
               <span className="av-service-card-cta">
-                Explore service <span aria-hidden="true">→</span>
+                Explore service <ArrowUpRight className="av-arrow" />
               </span>
             </Link>
           ))}

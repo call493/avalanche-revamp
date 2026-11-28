@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { ArrowUpRight } from "@/components/arrow-up-right";
 import { ContactCta, PageHero } from "@/components/avalanche-site";
 import type { CaseStudy } from "@/content/case-studies";
 import { getArticleBySlug } from "@/content/articles";
@@ -78,8 +79,13 @@ export function CaseStudyPage({ caseStudy }: { caseStudy: CaseStudy }) {
                 ))}
               </ul>
               <p>
-                <a href={caseStudy.externalUrl} target="_blank" rel="noreferrer">
-                  {caseStudy.externalLabel} ↗
+                <a
+                  className="av-external-link"
+                  href={caseStudy.externalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {caseStudy.externalLabel} <ArrowUpRight className="av-arrow" />
                 </a>
               </p>
               <p>
