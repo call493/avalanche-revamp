@@ -21,7 +21,8 @@ function BlogPage() {
         title={
           <>
             Our Insights
-            <br />&amp; Articles
+            <br />
+            &amp; Articles
           </>
         }
         description="Expert perspectives on web architecture, scaling, and digital growth."
@@ -30,7 +31,12 @@ function BlogPage() {
         <div className="av-wrap">
           <article className="av-post-card">
             <div className="av-post-art">
-              <img src={growthArticle.url} alt="A person looking toward the horizon through a telescope" />
+              <img
+                src={growthArticle.url}
+                alt="A person looking toward the horizon through a telescope"
+                loading="lazy"
+                decoding="async"
+              />
               <span className="av-post-latest">Latest</span>
             </div>
             <div className="av-post-copy">

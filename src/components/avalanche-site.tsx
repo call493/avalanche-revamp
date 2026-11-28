@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
@@ -72,6 +72,20 @@ export function pageHead(
 function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   const renderLink = (item: (typeof navigation)[number], mobile = false) => (
     <Link
@@ -108,6 +122,7 @@ function SiteHeader() {
           {contactLink()}
         </nav>
         <Button
+          ref={toggleRef}
           type="button"
           variant="ghost"
           size="icon"
@@ -138,7 +153,7 @@ function SiteFooter() {
           <div className="av-footer-main">
             <div className="av-footer-brand">
               <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-                <img src="/favicon.png" alt="" />
+                <img src="/favicon.png" alt="" loading="lazy" decoding="async" />
                 <span className="av-footer-wordmark">Avalanche Revamp</span>
               </Link>
               <p>We scale your reach, a click at a time.</p>

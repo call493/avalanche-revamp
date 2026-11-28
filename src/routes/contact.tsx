@@ -1,11 +1,18 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { CheckCircle2 } from "lucide-react";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { ContactCta, PageHero, pageHead } from "@/components/avalanche-site";
 
-const services = ["Graphic design", "Web development", "Web analytics", "A mix of these", "Not sure yet"] as const;
+const services = [
+  "Graphic design",
+  "Web development",
+  "Web analytics",
+  "A mix of these",
+  "Not sure yet",
+] as const;
 const budgets = [
   "Small (under KES 50000)",
   "Medium (KES 51000 to 100000)",
@@ -35,6 +42,11 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const [error, setError] = useState("");
   const [emailDraft, setEmailDraft] = useState<string | null>(null);
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (emailDraft) successHeadingRef.current?.focus();
+  }, [emailDraft]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,7 +117,10 @@ function ContactPage() {
 
           {emailDraft ? (
             <section className="av-form-success" aria-live="polite">
-              <h2>Email draft ready</h2>
+              <CheckCircle2 className="av-form-success-icon" aria-hidden="true" />
+              <h2 ref={successHeadingRef} tabIndex={-1}>
+                Email draft ready
+              </h2>
               <p>Your message has not been sent yet. Open your email app to review and send it.</p>
               <Button asChild className="av-button av-button-primary">
                 <a href={emailDraft}>Open email app</a>
@@ -116,7 +131,13 @@ function ContactPage() {
               <div className="av-form-row">
                 <div className="av-field">
                   <label htmlFor="contact-name">Your name</label>
-                  <input id="contact-name" name="name" autoComplete="name" maxLength={100} required />
+                  <input
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    maxLength={100}
+                    required
+                  />
                 </div>
                 <div className="av-field">
                   <label htmlFor="contact-email">Email address</label>
@@ -132,7 +153,12 @@ function ContactPage() {
               </div>
               <div className="av-field">
                 <label htmlFor="contact-company">Company or organization</label>
-                <input id="contact-company" name="company" autoComplete="organization" maxLength={150} />
+                <input
+                  id="contact-company"
+                  name="company"
+                  autoComplete="organization"
+                  maxLength={150}
+                />
               </div>
               <div className="av-form-row">
                 <div className="av-field">
