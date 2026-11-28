@@ -44,8 +44,9 @@ Services, insights, and case studies cross-link to one another so every detail p
 
 ## Measurement setup
 
-- Set `VITE_GA_MEASUREMENT_ID` in the hosting environment to enable GA4. Leave it unset locally if you do not want analytics traffic.
-- `generate_lead` fires when the contact form passes validation and prepares the enquiry email. `service_enquiry_click` fires from service detail CTAs with the service slug and page location.
+- Google Tag Manager container `GTM-TQX6MG74` is loaded on every page from the root route. Configure the GA4 tag and triggers inside GTM.
+- `generate_lead` fires when the contact form passes validation and prepares the enquiry email. `service_enquiry_click` fires from service detail CTAs with the service slug and page location. Both are pushed to the GTM `dataLayer`.
+- In GTM, create GA4 event triggers for those event names and mark `generate_lead` as a conversion if it matches the reporting plan.
 - Verify the production domain in Google Search Console and Bing Webmaster Tools, then submit `https://www.avalancherevamp.com/sitemap.xml`.
 - Review Core Web Vitals in the PageSpeed Insights field-data section and in the Search Console Core Web Vitals report. Lab runs are useful for regressions, but field data is the source of truth.
 - Keep the `www` property as the canonical Search Console property and let the apex redirect consolidate signals.

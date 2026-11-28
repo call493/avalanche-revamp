@@ -23,7 +23,7 @@ import {
   organizationSchema,
 } from "@/content/site";
 
-const GA_MEASUREMENT_ID = import.meta.env["VITE_GA_MEASUREMENT_ID"];
+const GTM_CONTAINER_ID = "GTM-TQX6MG74";
 
 function NotFoundComponent() {
   return (
@@ -131,19 +131,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        async: true,
+        src: `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`,
+      },
+      {
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+      },
+      {
         children: `(()=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Instrument+Sans:wght@400..700&display=optional";document.head.appendChild(l);})();`,
       },
-      ...(GA_MEASUREMENT_ID
-        ? [
-            {
-              async: true,
-              src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
-            },
-            {
-              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});`,
-            },
-          ]
-        : []),
     ],
   }),
   shellComponent: RootShell,
