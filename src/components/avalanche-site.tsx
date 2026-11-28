@@ -13,6 +13,8 @@ const navigation = [
   { label: "Portfolio", path: "/portfolio" },
 ] as const;
 
+const desktopNavigation = navigation.filter((item) => item.path !== "/");
+
 type SitePath = (typeof navigation)[number]["path"] | "/contact";
 
 const footerColumns = [
@@ -127,25 +129,28 @@ function SiteHeader() {
     <header className="av-header" id="top">
       <div className="av-header-inner">
         <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-          <img src="/favicon.png" alt="Avalanche Revamp" />
+          <img src="/favicon.png" alt="" />
+          <span className="av-brand-wordmark">Avalanche</span>
         </Link>
         <nav className="av-desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => renderLink(item))}
-          {contactLink()}
+          {desktopNavigation.map((item) => renderLink(item))}
         </nav>
-        <Button
-          ref={toggleRef}
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="av-menu-toggle"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          aria-controls="av-mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
+        <div className="av-header-actions">
+          {contactLink()}
+          <Button
+            ref={toggleRef}
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="av-menu-toggle"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="av-mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
+        </div>
       </div>
       <div className="av-nav-scrim" data-open={menuOpen ? "true" : "false"} aria-hidden="true" />
       <nav
