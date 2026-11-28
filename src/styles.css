@@ -432,6 +432,72 @@ a:hover {
   height: 100%;
 }
 
+.av-hero-inner .av-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.av-arc-bands {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.av-arc-band {
+  position: absolute;
+  left: 50%;
+  border-radius: 100%;
+  transform: translateX(-50%);
+}
+
+.av-arc-band-core {
+  bottom: -28%;
+  width: 150%;
+  height: 92%;
+  background: radial-gradient(
+    ellipse 120% 88% at 50% 100%,
+    transparent 0%,
+    transparent 42%,
+    color-mix(in oklab, var(--site-link) 40%, transparent) 52%,
+    color-mix(in oklab, var(--site-mint) 60%, transparent) 60%,
+    color-mix(in oklab, var(--site-saffron) 46%, transparent) 68%,
+    color-mix(in oklab, var(--site-ink) 9%, transparent) 76%,
+    transparent 88%
+  );
+}
+
+.av-arc-band-glow {
+  bottom: -24%;
+  width: 136%;
+  height: 78%;
+  filter: blur(2.5rem);
+  background: radial-gradient(
+    ellipse 110% 80% at 50% 100%,
+    transparent 0%,
+    transparent 44%,
+    color-mix(in oklab, var(--site-link) 26%, transparent) 54%,
+    color-mix(in oklab, var(--site-mint) 34%, transparent) 62%,
+    color-mix(in oklab, var(--site-saffron) 24%, transparent) 70%,
+    color-mix(in oklab, var(--site-ink) 6%, transparent) 78%,
+    transparent 90%
+  );
+}
+
+.av-arc-band-sheen {
+  bottom: -18%;
+  width: 108%;
+  height: 64%;
+  filter: blur(3.5rem);
+  background: radial-gradient(
+    ellipse 100% 72% at 50% 100%,
+    color-mix(in oklab, var(--site-paper) 65%, transparent) 0%,
+    color-mix(in oklab, var(--site-paper) 20%, transparent) 38%,
+    transparent 72%
+  );
+}
+
 .av-hero h1 {
   max-width: 20ch;
   margin: 0;

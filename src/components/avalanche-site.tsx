@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
-import avalancheLogo from "@/assets/avalanche-logo.png.asset.json";
+import { ArcBandsBackground } from "@/components/arc-bands-background";
 import { Button } from "@/components/ui/button";
 
 const navigation = [
@@ -101,7 +101,7 @@ function SiteHeader() {
     <header className="av-header" id="top">
       <div className="av-header-inner">
         <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-          <img src={avalancheLogo.url} alt="Avalanche Revamp" />
+          <img src="/favicon.png" alt="Avalanche Revamp" />
         </Link>
         <nav className="av-desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => renderLink(item))}
@@ -138,7 +138,7 @@ function SiteFooter() {
           <div className="av-footer-main">
             <div className="av-footer-brand">
               <Link to="/" className="av-brand" aria-label="Avalanche Revamp homepage">
-                <img src={avalancheLogo.url} alt="" />
+                <img src="/favicon.png" alt="" />
                 <span className="av-footer-wordmark">Avalanche Revamp</span>
               </Link>
               <p>We scale your reach, a click at a time.</p>
@@ -204,7 +204,7 @@ export function PageHero({
 }) {
   return (
     <section className={`av-hero${home ? " av-hero-home" : " av-hero-inner"}`}>
-      {background}
+      {background ?? (home ? null : <ArcBandsBackground />)}
       <div className="av-wrap">
         <h1>{title}</h1>
         <p className="av-lead">{description}</p>
