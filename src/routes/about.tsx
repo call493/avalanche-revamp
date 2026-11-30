@@ -34,10 +34,10 @@ function AboutPage() {
             <h2>Our story</h2>
             <p>
               Avalanche Revamp started in 2024 when{" "}
-              <a href="https://call493.github.io/mandara">Braxton Mandara</a> noticed that good
-              design was often wasted on slow, fragile websites, and solid websites were let down by
-              weak branding. Clients were juggling separate designers, developers and analysts who
-              rarely talked to each other.
+              <a href="https://bm.avalancherevamp.com">Braxton Mandara</a> noticed that good design
+              was often wasted on slow, fragile websites, and solid websites were let down by weak
+              branding. Clients were juggling separate designers, developers and analysts who rarely
+              talked to each other.
             </p>
             <p>
               We set out to fix that by putting all three disciplines in one team. Today we work
