@@ -39,7 +39,7 @@ export const braxtonMandaraCaseStudy: CaseStudy = {
   technologies: ["WebP images", "Scalable web setup"],
   relatedServiceSlugs: ["web-development"],
   relatedArticleSlugs: ["website-growth"],
-  externalUrl: "https://call493.github.io/mandara",
+  externalUrl: "https://bm.avalancherevamp.com",
   externalLabel: "Visit the Braxton Mandara portfolio",
 };
 

@@ -77,7 +77,7 @@ export function organizationSchema(): JsonLd {
       addressCountry: SITE_COUNTRY,
     },
     areaServed: "Worldwide",
-    sameAs: ["https://call493.github.io/mandara"],
+    sameAs: ["https://bm.avalancherevamp.com"],
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE_EMAIL,
